@@ -11,6 +11,8 @@ export function decode(data: string) {
 		if (!decoded.includes('|')) return null;
 		const [url, hash] = decoded.split('|', 2);
 		if (md5(url) != hash) return null;
+		// Anyone can craft a valid hash, so never redirect to e.g. a javascript: URL
+		if (!/^https?:\/\//i.test(url)) return null;
 		return url;
 	} catch {
 		return null;
