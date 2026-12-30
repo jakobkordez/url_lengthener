@@ -1,21 +1,16 @@
 import type { Config } from 'tailwindcss';
 
-const config: Config = {
-	content: ['./src/routes/**/*.{svelte,js,ts}'],
+// The values for light and dark mode are in src/app.css
+export default {
+	content: ['./src/**/*.{html,svelte,ts}'],
 	theme: {
-		container: {
-			padding: '2rem',
-			center: true,
-			screens: {
-				DEFAULT: '100%',
-				sm: '640px',
-				md: '768px'
+		extend: {
+			colors: {
+				canvas: 'oklch(var(--canvas) / <alpha-value>)',
+				content: 'rgb(var(--content) / <alpha-value>)',
+				brand: 'oklch(var(--brand) / <alpha-value>)',
+				'brand-content': 'oklch(var(--brand-content) / <alpha-value>)'
 			}
 		}
-	},
-	daisyui: {
-		logs: false
-	},
-	plugins: [require('daisyui')]
-};
-export default config;
+	}
+} satisfies Config;

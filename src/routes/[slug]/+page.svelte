@@ -6,7 +6,12 @@
 	window.location.replace(data.url);
 </script>
 
-<div class="text-center">
-	<h1 class="text-2xl mb-4">Redirecting...</h1>
-	<p>If redirect does not work, <a href={data.url} class="link font-bold">Click here</a>.</p>
-</div>
+<svelte:head>
+	<title>Redirecting… | URL Lengthener</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
+<h1 class="text-3xl">Redirecting…</h1>
+<p class="mt-4">
+	Nothing happening? <a href={data.url} class="link">Continue to the page</a>.
+</p>

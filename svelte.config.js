@@ -3,15 +3,10 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
-	// Consult https://kit.svelte.dev/docs/integrations#preprocessors
-	// for more information about preprocessors
 	preprocess: vitePreprocess(),
-
 	kit: {
-		// Changed to static adapter
-		adapter: adapter({
-			fallback: '404.html'
-		})
+		// GitHub Pages serves 404.html for unknown paths, which is how lengthened links get handled
+		adapter: adapter({ fallback: '404.html' })
 	}
 };
 

@@ -1,3 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+		--canvas: 100% 0 0;
+		--content: 31 41 55;
+		--brand: 49.12% 0.3096 275.75;
+		--brand-content: 100% 0 0;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--canvas: 25.33% 0.016 252.42;
+			--content: 166 173 187;
+			--brand: 65.69% 0.196 275.75;
+			--brand-content: 15% 0.04 275.75;
+		}
+	}
+
+	body {
+		@apply bg-canvas text-content antialiased;
+	}
+
+	h1,
+	h2 {
+		@apply font-bold tracking-tight;
+	}
+}
+
+@layer components {
+	.link {
+		@apply text-brand underline underline-offset-2 hover:no-underline;
+	}
+}

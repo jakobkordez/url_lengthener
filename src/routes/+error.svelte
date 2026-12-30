@@ -2,7 +2,11 @@
 	import { page } from '$app/stores';
 </script>
 
-<div class="text-center">
-	<h1 class="text-4xl font-bold mb-3">{$page.status}</h1>
-	<p>{$page.error?.message}</p>
-</div>
+<svelte:head>
+	<title>{$page.status} | URL Lengthener</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
+<h1 class="text-5xl">{$page.status}</h1>
+<p class="mt-4 text-lg">{$page.error?.message}</p>
+<p class="mt-6"><a href="/" class="link">Lengthen a URL</a></p>
